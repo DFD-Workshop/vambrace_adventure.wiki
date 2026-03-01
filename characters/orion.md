@@ -31,6 +31,4 @@ ORION was originally developed by Daniel Felipe López Escobar, Miguel Ángel Go
 
 ORION is both the motivation and the test subject for the teleoperation vambrace. The ultimate goal? To control ORION with intuitive, wearable technology that feels like magic but is powered by solid engineering.
 
-## 📸 Gallery
-
-Coming soon!
+**Do not forget to watch the [members of the team](https://github.com/DFD-Workshop/vambrace_adventure/wiki/the-team)

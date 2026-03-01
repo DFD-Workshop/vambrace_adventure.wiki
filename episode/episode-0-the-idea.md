@@ -70,6 +70,6 @@ An idea has been born. Now comes the exciting question: how do we transform this
 
 <div align="center">
 
-[🏠 Home](/Home.md) | [Next Episode ➡️](/episode/episode-1-the-journey.md)
+[🏠 Home](/https://github.com/DFD-Workshop/vambrace_adventure/wiki) | [Next Episode ➡️](https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-1-the-journey)
 
 </div>

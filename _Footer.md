@@ -1,4 +1,4 @@
-# Closing information
+# Thanks for reading
 
 💙 Made with passion by **DFD Workshop & Team** | Felipe 🔧 · David 🎨 · Danna 📊 | Powered by **ORION** 🤖
 
