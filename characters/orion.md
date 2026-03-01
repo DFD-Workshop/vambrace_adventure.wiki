@@ -4,6 +4,8 @@
 
 ORION is our adopted member and it's the heart of DFD Team's robotics adventures.
 
+![orion_robot](/resources/orion_robot.png)
+
 ## 📋 Specifications
 
 **Platform:** ROS 2 Jazzy

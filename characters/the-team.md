@@ -6,6 +6,8 @@
 
 Felipe is the technical brain behind the vambrace. With expertise in robotics, ROS 2, and embedded systems, he transforms ideas into working prototypes. When he asks "how are we going to do this?", you know he's already thinking through five different solutions.
 
+![felipe](/resources/felipe.png)
+
 **Experience with:**
 
 - ROS 2 / µ-ROS integration
@@ -22,6 +24,8 @@ Felipe is the technical brain behind the vambrace. With expertise in robotics, R
 
 David makes robotics beautiful and understandable. He transforms complex technical diagrams into illustrated adventure maps that anyone can follow.
 
+![david](/resources/david.png)
+
 **Experience with:**
 
 - Digital illustration
@@ -37,6 +41,8 @@ David makes robotics beautiful and understandable. He transforms complex technic
 **Role:** Production & Content Strategy
 
 Danna keeps the adventure on track. She bridges the gap between technical execution and creative vision, ensuring the project moves forward while maintaining its heart. When things get tough, her motivation keeps the team going.
+
+![danna](/resources/danna.png)
 
 **Experience with:**
 

@@ -33,48 +33,17 @@ David asks the critical question: what do we actually need to build this? Danna 
 
 ---
 
-## 💡 Lessons & Learnings
-
-### Key Concept: The Open-Source Ecosystem is Your Workshop
-
-Building robotics projects today is fundamentally different from a decade ago. You don't need expensive proprietary tools or industrial-grade software licenses. The open-source community has created a complete, professional-grade toolkit that's freely available to anyone with curiosity and determination.
-
-### What We Learned:
-
-- **Open source democratizes innovation:** Every tool in ORION's stack—from Ubuntu to ROS 2 to PlatformIO—is free and open-source. This means anyone, anywhere, can build sophisticated robotics projects without financial barriers.
-
-- **Complexity is manageable with the right guide:** Felipe's list might sound intimidating at first, but each tool serves a specific purpose. With proper documentation and step-by-step guidance, even complex stacks become approachable.
-
-- **The community has your back:** Behind every open-source tool is a community of developers, educators, and enthusiasts. When you get stuck, forums, documentation, and tutorials are there to help. You're never truly alone in your learning journey.
-
-- **Hardware and software must work together:** The vambrace isn't just electronics or just code—it's both. The ESP32 captures physical inputs, but without ROS 2 and micro-ROS bridging the gap to ORION, those inputs are meaningless. Integration is where magic happens.
-
-### A Reflection on Open-Source Tools:
-
-The tools we use tell a story about modern robotics:
-
-- **Ubuntu 24.04** - A stable, community-driven OS trusted worldwide
-- **ROS 2 Jazzy** - Years of robotics research distilled into accessible middleware
-- **micro-ROS** - Extending ROS 2's power to tiny microcontrollers
-- **Docker** - Ensuring your environment works the same way everywhere
-- **VS Code** - A versatile editor that adapts to any workflow
-- **PlatformIO** - Making embedded development feel modern and intuitive
-
-Each of these represents thousands of hours of collective human effort, freely shared with the world. When we build with open-source tools, we're not just creating projects—we're participating in a global movement toward accessible knowledge and collaborative innovation.
-
-**The lesson:** Don't be intimidated by the stack. Embrace it as proof that the barrier to entry for robotics has never been lower. What once required corporate labs can now happen in your bedroom, garage, or makerspace.
-
----
-
 ## 🛠️ Hardware Components
+
+This list will be updated as the chapters release to enure the list remains consistent with the content. Also, shopping links may be added in the future.
 
 ### The Vambrace Bill of Materials
 
 | Component | Purpose | Notes |
 |-----------|---------|-------|
 | **ESP32** | Main microcontroller | Brain of the vambrace, runs micro-ROS client |
-| **Joystick** | Teleoperation control | Controls ORION's movement (`/mobile_base_controller/cmd`) |
-| **Potentiometers** | Arm control | Adjust ORION's arm positions (left and right) |
+| **Joystick** | Teleoperation control | Controls ORION's movement |
+| **Potentiometers** | Arm control | Adjust ORION's arm positions (left/right) |
 | **Membrane Keyboard** | Quick actions | Program default emotions and actions |
 | **LEDs** | Visual feedback | Status indicators for connection, mode, etc. |
 | **Buttons** | Additional controls | Mode switching, emergency stop, etc. |
@@ -91,7 +60,7 @@ Each of these represents thousands of hours of collective human effort, freely s
 |------|---------|----------------|
 | **Ubuntu 24.04 LTS** | Operating system | Primary platform for ROS 2 Jazzy |
 | **ROS 2 Jazzy** | Robotics middleware | Communication backbone for ORION |
-| **micro-ROS** | Microcontroller bridge | Connects ESP32 to ROS 2 ecosystem |
+| **micro-ROS** | Micro-controller bridge | Connects ESP32 to ROS 2 ecosystem |
 | **Docker** | Containerization | Consistent development environment |
 | **VS Code** | Code editor | Unified environment for all development |
 | **PlatformIO** | Embedded dev platform | ESP32 firmware development |
@@ -99,9 +68,6 @@ Each of these represents thousands of hours of collective human effort, freely s
 ---
 
 ## 📋 Installation Guide
-
-> **"That's complex! We'll need a guide."** — Danna  
-> **"Already working on it."** — Felipe
 
 Below is the complete installation guide to set up your development environment for the Vambrace Adventure.
 
@@ -120,21 +86,34 @@ Ubuntu 24.04 "Noble Numbat" is the base operating system for ORION's stack. It i
 | **WSL2 (Windows)** | Windows development with access to Linux tooling on a local environment |
 | **Dual boot** | Full hardware access without giving up your main operating system |
 
+That is why we recommend a native or dual bool installation, as we will use the system and the communications, where a virtual machine or WSL2 do not external communication for this type of project. You can also try with Docker containers for ROS 2 Jazzy or micro-ROS containers.
+
 We recommend the next resources for installation:
 
-- 📺 [Install Ubuntu 24.04 from scratch (YouTube)](https://www.youtube.com/results?search_query=install+ubuntu+24.04+tutorial)
-- 📺 [Ubuntu 24.04 on VirtualBox (YouTube)](https://www.youtube.com/results?search_query=ubuntu+24.04+virtualbox+tutorial+english)
 - 📖 [Official Ubuntu documentation](https://ubuntu.com/tutorials/install-ubuntu-desktop)
+- 📺 [Install Ubuntu 24.04 Tutorial on YouTube](https://www.youtube.com/results?search_query=install+ubuntu+24.04+tutorial)
 
 ---
 
 #### Visual Studio Code
 
-VS Code is the primary editor for ORION development. Through its extensions, it covers both microcontroller firmware and ROS 2 node development in a single environment.
+VS Code is the primary editor Felipe uses for ORION development. Through its extensions, it covers both micro-controller firmware and ROS 2 node development in a single environment.
 
 **Installation on Ubuntu 24.04:**
 
-```bash
+##### Option 1: Install .deb and execute
+
+1. Download the .deb file from [Download VS Code](https://code.visualstudio.com/download).
+
+2. Install it
+
+  ~~~bash
+  sudo apt install ./<file.deb>
+  ~~~
+
+##### Option 2: Install from Microsoft repository
+
+~~~bash
 # Download and install from the official Microsoft repository
 sudo apt update && sudo apt install -y wget gpg
 
@@ -146,7 +125,7 @@ echo "deb [arch=amd64,arm64,armhf signed-by=/etc/apt/keyrings/packages.microsoft
   sudo tee /etc/apt/sources.list.d/vscode.list > /dev/null
 
 sudo apt update && sudo apt install -y code
-```
+~~~
 
 Once VS Code is installed, search and install these extensions from the Marketplace (`Ctrl+Shift+X`):
 
@@ -157,6 +136,8 @@ Once VS Code is installed, search and install these extensions from the Marketpl
 | `platformio.platformio-ide` | Microcontroller firmware management |
 | `ms-vscode-remote.remote-containers` | Docker container integration |
 | `redhat.vscode-yaml` | ROS 2 configuration file editing |
+
+Feel free to install any other extension you may consider relevant to the development.
 
 ---
 
@@ -171,17 +152,19 @@ PlatformIO is installed as a VS Code extension:
 3. Search for **PlatformIO IDE**
 4. Click **Install**
 
-PlatformIO will automatically install its core (PlatformIO Core) and all required dependencies on first use.
+PlatformIO will automatically install its core (PlatformIO Core) and all required dependencies on first use. Just a note, tt may take a while to install.
 
 Once installed, verify the environment is working correctly:
 
-```bash
+~~~bash
 # Verify PlatformIO Core from the terminal
 pio --version
 
 # Expected output:
 # PlatformIO Core, version X.X.X
-```
+~~~
+
+As a little story, when Felipe first show PlatformIO to the team, it was funny when Danna highlighted that *pio* wasn't so serious for a project as it sounded like a chicken clucking, then Felipe just said it was a short version of **P**latform**IO** (PIO). However, it was memorable.
 
 ---
 
@@ -191,7 +174,7 @@ ROS 2 Jazzy is ORION's core middleware for node communication, navigation, and H
 
 **Installation:**
 
-```bash
+~~~bash
 # 1. Set up locale
 sudo apt install -y locales
 sudo locale-gen en_US en_US.UTF-8
@@ -217,26 +200,26 @@ sudo apt install -y python3-colcon-common-extensions python3-rosdep ros-dev-tool
 # 5. Initialize rosdep
 sudo rosdep init
 rosdep update
-```
+~~~
 
 **Environment Setup:**
 
-```bash
+~~~bash
 # Add the source to .bashrc so it's available in every terminal session
 echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 source ~/.bashrc
-```
+~~~
 
 **Verification:**
 
-```bash
+~~~bash
 # Verify the installation with the classic demo
 # Terminal 1 — Publisher:
 ros2 run demo_nodes_cpp talker
 
 # Terminal 2 — Subscriber:
 ros2 run demo_nodes_py listener
-```
+~~~
 
 If you see messages like `[INFO] [talker]: Publishing: 'Hello World: X'`, ROS 2 Jazzy is up and running!
 
@@ -244,11 +227,11 @@ If you see messages like `[INFO] [talker]: Publishing: 'Hello World: X'`, ROS 2 
 
 #### Docker Engine
 
-Docker allows containerizing ORION's development and deployment environment, ensuring reproducibility across different development machines.
+Docker allows containerizing development and deployment environment, ensuring reproducibility across different development machines. It may help you if you need a rapid deploy of a ROS 2 container or a micro ROS setup to test a device.
 
 **Installation:**
 
-```bash
+~~~bash
 # 1. Remove old versions (if any)
 sudo apt remove -y docker docker-engine docker.io containerd runc 2>/dev/null
 
@@ -271,63 +254,63 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.
 # 5. Install Docker Engine
 sudo apt update
 sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-```
+~~~
 
 **Post-installation setup:**
 
-```bash
+~~~bash
 # Allow running Docker without sudo
 sudo groupadd docker 2>/dev/null
 sudo usermod -aG docker $USER
 
 # Apply group changes (or restart your session)
 newgrp docker
-```
+~~~
 
 **Verification:**
 
-```bash
+~~~bash
 docker run hello-world
 # Expected output: "Hello from Docker!"
 
 docker --version
 docker compose version
-```
+~~~
 
 ---
 
 #### micro-ROS
 
-micro-ROS extends the ROS 2 ecosystem to resource-constrained microcontrollers, enabling ORION's low-level hardware to communicate directly with ROS 2 Jazzy nodes.
+micro-ROS extends the ROS 2 ecosystem to resource-constrained micro-controllers, enabling ORION's low-level hardware to communicate directly with ROS 2 Jazzy nodes.
 
 **ORION Architecture:**
 
-```
+~~~
 [ Microcontroller (PlatformIO + micro-ROS client) ]
             ↕  (Serial / UDP)
 [ micro-ROS Agent (Ubuntu / Docker) ]
             ↕  (DDS)
 [ ROS 2 Jazzy Nodes ]
-```
+~~~
 
 **Option A — micro-ROS Agent via Docker (recommended):**
 
 The cleanest way to run the agent without polluting the base installation:
 
-```bash
+~~~bash
 # Pull and run the micro-ROS agent (adjust the serial port)
 docker run -it --rm \
   --net=host \
   --device=/dev/ttyUSB0 \
   microros/micro-ros-agent:jazzy \
   serial --dev /dev/ttyUSB0 -b 115200
-```
+~~~
 
 > 💡 Replace `/dev/ttyUSB0` with the serial port where your microcontroller is connected. Use `ls /dev/tty*` to identify it.
 
 **Option B — Build from source in the ROS 2 workspace:**
 
-```bash
+~~~bash
 # 1. Create the micro-ROS workspace
 mkdir -p ~/microros_ws/src && cd ~/microros_ws
 
@@ -348,13 +331,13 @@ source install/local_setup.bash
 
 # 5. Run the agent
 ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 -b 115200
-```
+~~~
 
 **PlatformIO Integration:**
 
 Add the micro-ROS library to your `platformio.ini`:
 
-```ini
+~~~ini
 [env:orion_mcu]
 platform = espressif32
 board = esp32dev
@@ -363,17 +346,17 @@ monitor_speed = 115200
 
 lib_deps =
   https://github.com/micro-ROS/micro_ros_arduino.git
-```
+~~~
 
 **Verification:**
 
 With the agent running and the microcontroller connected, open another terminal:
 
-```bash
+~~~bash
 source /opt/ros/jazzy/setup.bash
 ros2 topic list
-# You should see the topics published by the microcontroller
-```
+# You should see the topics published by the micro-controller
+~~~
 
 ---
 
@@ -381,7 +364,7 @@ ros2 topic list
 
 Once all steps are completed, use this checklist to confirm the full stack is operational:
 
-```bash
+~~~bash
 # Operating System
 lsb_release -a                          # Ubuntu 24.04 Noble
 
@@ -403,7 +386,7 @@ docker run hello-world
 
 # micro-ROS Agent (Docker)
 docker pull microros/micro-ros-agent:jazzy && echo "Image available ✓"
-```
+~~~
 
 ---
 
@@ -421,9 +404,43 @@ docker pull microros/micro-ros-agent:jazzy && echo "Image available ✓"
 
 ---
 
+## 💡 Lessons & Learnings
+
+### Key Concept: The Open-Source Ecosystem is Your Workshop
+
+You don't need expensive proprietary tools or industrial-grade software licenses. The open-source community has created a complete, professional-grade toolkit that's freely available to anyone with curiosity and determination.
+
+### What We Learned
+
+- **Open source democratizes innovation:** Every tool in ORION's stack—from Ubuntu to ROS 2 to PlatformIO—is free and open-source. This means anyone, anywhere, can build sophisticated robotics projects without financial barriers.
+
+- **Complexity is manageable with the right guide:** Felipe's list might sound intimidating at first, but each tool serves a specific purpose. With proper documentation and step-by-step guidance, even complex stacks become approachable.
+
+- **The community has your back:** Behind every open-source tool is a community of developers, educators, and enthusiasts. When you get stuck, forums, documentation, and tutorials are there to help. You're never truly alone in your learning journey.
+
+- **Hardware and software must work together:** The vambrace isn't just electronics or just code—it's both. The ESP32 captures physical inputs, but without ROS 2 and micro-ROS bridging the gap to ORION, those inputs are meaningless. Integration is where magic happens.
+
+### A Reflection on Open-Source Tools
+
+The tools we use tell a story about modern robotics:
+
+- **Ubuntu 24.04** - A stable, community-driven OS trusted worldwide.
+- **ROS 2 Jazzy** - Years of robotics research distilled into accessible middleware.
+- **micro-ROS** - Extending ROS 2's power to tiny micro-controllers.
+- **Docker** - Ensuring your environment works the same way everywhere.
+- **VS Code** - A versatile editor that adapts to any workflow.
+- **PlatformIO** - Making embedded development feel modern and intuitive.
+
+Each of these represents thousands of hours of collective human effort, freely shared with the world. When we build with open-source tools, we're not just creating projects—we're participating in a global movement toward accessible knowledge and collaborative innovation.
+
+**The lesson:** Don't be intimidated by the stack. Embrace it as proof that the barrier to entry for robotics has never been lower. What once required corporate labs can now happen in your bedroom, garage, or your own workshop.
+
+---
+
 ## 🎯 Challenge Posed
 
-> *"Already working on it."* — Felipe
+> **"That's complex! We'll need a guide."** — Danna
+> **"Already working on it."** — Felipe
 
 The guide is ready. The tools are identified. The environment is being set up. Now comes the real work: writing code, connecting components, testing integrations, and bringing the vambrace to life. The adventure moves from planning to building.
 
@@ -439,8 +456,8 @@ The next chapter of the Vambrace Adventure is in development. Stay tuned!
 
 <div align="center">
 
-**Characters:** David, Danna, Felipe | **Published:** TBD | **Wiki:** February 28, 2025
+**Characters:** David, Danna, Felipe and ORION | **Published:** TBD | **Wiki:** March 1, 2025
 
-[⬅️ Previous Episode](Episode-2-The-Comms.md) | [🏠 Home](../Home.md) | [Next Episode ➡️](Episode-4-Coming-Soon.md)
+[⬅️ Previous Episode](/episode/episode-2-the-comms.md) | [🏠 Home](/Home.md) | [Next Episode ➡️](/episode/episode-4-the-node.md)
 
 </div>

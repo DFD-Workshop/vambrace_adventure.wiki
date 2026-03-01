@@ -138,6 +138,6 @@ Danna, David, and Felipe review the tentative components and software tools need
 
 **Characters:** Danna, Felipe, David, ORION | **Published:** February 5, 2025 | **Wiki:** February 28, 2025
 
-[⬅️ Previous Episode](Episode-1-The-Journey.md) | [🏠 Home](../Home.md) | [Next Episode ➡️](Episode-3-The-Tools.md)
+[⬅️ Previous Episode](/episode/episode-1-the-journey.md) | [🏠 Home](/Home.md) | [Next Episode ➡️](/episode/episode-3-the-tools.md)
 
 </div>

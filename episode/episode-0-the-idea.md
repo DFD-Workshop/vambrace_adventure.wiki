@@ -70,6 +70,6 @@ An idea has been born. Now comes the exciting question: how do we transform this
 
 <div align="center">
 
-[🏠 Home](../Home.md) | [Next Episode ➡️](/episode/episode-1-the-journey.md)
+[🏠 Home](/Home.md) | [Next Episode ➡️](/episode/episode-1-the-journey.md)
 
 </div>
