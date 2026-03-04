@@ -9,19 +9,19 @@
 <div align="center">
   
 ### English Version
-<a href="https://www.youtube.com/shorts/VIDEO_ID_EN">
-  <img src="https://img.youtube.com/vi/VIDEO_ID_EN/maxresdefault.jpg" alt="Vambrace Adventure - Episode 3: The Tools (English)" width="45%">
+<a href="https://youtube.com/shorts/s-ULhCpa5D4">
+  <img src="https://img.youtube.com/vi/s-ULhCpa5D4/maxresdefault.jpg" alt="Vambrace Adventure - Episode 3: The Tools (English)" width="45%">
 </a>
 
 ### Versión en Español
-<a href="https://www.youtube.com/shorts/VIDEO_ID_ES">
-  <img src="https://img.youtube.com/vi/VIDEO_ID_ES/maxresdefault.jpg" alt="Vambrace Adventure - Episode 3: Las Herramientas (Español)" width="45%">
+<a href="https://youtube.com/shorts/_yhIwWnUc2I">
+  <img src="https://img.youtube.com/vi/_yhIwWnUc2I/maxresdefault.jpg" alt="Vambrace Adventure - Episode 3: Las Herramientas (Español)" width="45%">
 </a>
 
 <br><br>
-<strong>▶️ <a href="https://www.youtube.com/shorts/VIDEO_ID_EN">Watch in English</a></strong> | <strong>▶️ <a href="https://www.youtube.com/shorts/VIDEO_ID_ES">Ver en Español</a></strong>
+<strong>▶️ <a href="https://youtube.com/shorts/s-ULhCpa5D4">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/_yhIwWnUc2I">Ver en Español</a></strong>
 
-**🚧 Video coming soon! / ¡Video próximamente!**
+</div>
 
 </div>
 
