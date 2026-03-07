@@ -13,7 +13,7 @@ After all, every mandalorian needs vambraces.
 | 0 | [The idea](https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-0-the-idea) | ✅ Complete |
 | 1 | [The journey](https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-1-the-journey) | ✅ Complete |
 | 2 | [The comms](https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-2-the-comms) | ✅ Complete |
-| 3 | [The tools](https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-3-the-tools) | 🚧 In development |
+| 3 | [The tools](https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-3-the-tools) | ✅ Complete |
 | 4 | [The node](https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-4-the-node) | 🔮 Coming soon |
 
 ## 🎯 What is this project?
