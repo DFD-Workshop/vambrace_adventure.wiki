@@ -1,5 +1,6 @@
 
 # Episode 4: The Node / El Nodo
+
 > *"Five channels. One wristband. One robot." / "Cinco canales. Un brazalete. Un robot."*
 
 ---
@@ -9,17 +10,17 @@
 <div align="center">
   
 ### English Version
-<a href="https://youtube.com/shorts/s-ULhCpa5D4">
-  <img src="https://img.youtube.com/vi/s-ULhCpa5D4/maxresdefault.jpg" alt="Vambrace Adventure - Episode 4: The Node (English)" width="45%">
+<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">
+  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_EN/maxresdefault.jpg" alt="Vambrace Adventure - Episode 4: The Node (English)" width="45%">
 </a>
 
 ### Versión en Español
-<a href="https://youtube.com/shorts/_yhIwWnUc2I">
-  <img src="https://img.youtube.com/vi/_yhIwWnUc2I/maxresdefault.jpg" alt="Vambrace Adventure - Episode 4: El Nodo (Español)" width="45%">
+<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">
+  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_ES/maxresdefault.jpg" alt="Vambrace Adventure - Episode 4: El Nodo (Español)" width="45%">
 </a>
 
 <br><br>
-<strong>▶️ <a href="https://youtube.com/shorts/s-ULhCpa5D4">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/_yhIwWnUc2I">Ver en Español</a></strong>
+<strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">Ver en Español</a></strong>
 
 </div>
 
@@ -27,7 +28,7 @@
 
 ## 📖 Episode Description
 
-The team has the components, the topics, and the plan — now it's time to write the first real piece of the vambrace: **the node**. Felipe walks through the code structure that makes the ESP32 talk to ORION over WiFi using micro-ROS, while David translates the architecture into something visual, and Danna keeps everyone honest about what's actually working (spoiler: no sensors yet).
+The team has the components, the topics, and the plan — now it's time to write the first real piece of the vambrace: **the node**. Danna wonders if that tiny thing — the ESP32 — is really enough to talk to ORION. Felipe confirms it is, and that they'll use the tools from the previous episode to write the code. David asks what the logic behind it all looks like, which sends Felipe on a quick tour through `vambrace_app`, `vambrace_config`, and `vambrace_ros`. Danna then asks the real question: is ORION moving yet? ORION cuts in — he's receiving data, but it's all zeros for now, and he's patiently waiting for Felipe to fix that next episode.
 
 ---
 
@@ -53,10 +54,6 @@ The vambrace code is split into three deliberate layers, each answering a differ
 | **Transport** | `vambrace_ros` | *How does the message actually travel?* |
 
 This separation matters: `vambrace_app` knows nothing about ROS. It only knows that a velocity, an arm position, an emotion, and a speech command exist. That means as the project grows — new sensors, new transport methods — the core logic doesn't need to change.
-
-### Technical Diagram
-
-![Technical Diagram](https://raw.githubusercontent.com/USERNAME/REPO/main/docs/images/episodes/ep4-diagram.png)
 
 ### What We Learned
 
@@ -181,13 +178,15 @@ void loop() {
 
 ## 🎯 Challenge Posed
 
-> *"The structure is ready. But right now all values are zero — who's going to feed this thing real data?"* — Felipe
+> *"For now, I am receiving fixed information. I hope you change that soon Felipe."* — ORION
+
+For now, only the structures matters as this is the base of the rest of the application. Also, this will allow us to focus on the different elements integration without mixing them.
 
 ---
 
 ## ⏭️ Next Episode
 
-➡️ [Episode 5: The Joystick](Episode-5-The-Joystick.md) — The first real input arrives. The ESP32 reads a joystick, `TeleoperationCmd` gets its first real values, and ORION moves for the first time.
+➡️ [Episode 5: The Joystick](episode-5-the-joystick) — The first real input arrives. The ESP32 reads a joystick, `TeleoperationCmd` gets its first real values, and ORION will move for the first time.
 
 ---
 
@@ -195,6 +194,6 @@ void loop() {
 
 **Characters:** Danna, Felipe, David & ORION | **Date:** 2025-MM-DD
 
-[⬅️ Previous: The Tools](Episode-3-The-Tools.md) | [🏠 Home](../Home.md) | [Next ➡️: The Joystick](Episode-5-The-Joystick.md)
+[⬅️ Previous: The Tools](episode-3-the-tools) | [🏠 Home](Home) | [Next ➡️: The Joystick](episode-5-the-joystick)
 
 </div>
