@@ -32,15 +32,6 @@ The team has the components, the topics, and the plan — now it's time to write
 
 ---
 
-## 🎨 Episode Highlights
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/USERNAME/REPO/main/docs/images/episodes/ep4-illustration.png" alt="Episode 4 Illustration" width="80%">
-  <p><em>The vambrace node as a 5-channel radio station — one transmitter, five simultaneous broadcasts to ORION.</em></p>
-</div>
-
----
-
 ## 💡 Lessons & Learnings
 
 ### Key Concept: The Three-Layer Architecture
@@ -192,7 +183,7 @@ For now, only the structures matters as this is the base of the rest of the appl
 
 <div align="center">
 
-**Characters:** Danna, Felipe, David & ORION | **Date:** 2025-MM-DD
+**Characters:** Danna, Felipe, David & ORION | **Date:** 2025-03-10
 
 [⬅️ Previous: The Tools](episode-3-the-tools) | [🏠 Home](Home) | [Next ➡️: The Joystick](episode-5-the-joystick)
 

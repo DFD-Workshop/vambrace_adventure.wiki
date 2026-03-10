@@ -9,7 +9,7 @@
 - [Ep. 2 - The Comms 📻](episode-2-the-comms)
 - [Ep. 3 - The Tools ⚙️](episode-3-the-tools)
 - [Ep. 4 - The Node 📡](episode-4-the-node)
-- [Ep. 5 - The  Joystick 🕹️](episode-5-the-joystick)
+- [Ep. 5 - The Joystick 🕹️](episode-5-the-joystick)
 
 ## 👥 Characters
 
