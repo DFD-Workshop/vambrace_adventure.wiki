@@ -86,6 +86,6 @@ Danna, Felipe, and David explain ROS 2 topics—the publishers and subscribers t
 
 **Characters:** Felipe, ORION, David, Danna | **Published:** January 28, 2025 | **Wiki:** February 28, 2025
 
-[⬅️ Previous Episode](https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-0-the-idea) | [🏠 Home](https://github.com/DFD-Workshop/vambrace_adventure/wiki) | [Next Episode ➡️](https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-2-the-comms)
+[⬅️ Previous Episode](episode-0-the-idea) | [🏠 Home](Home) | [Next Episode ➡️](episode-2-the-comms)
 
 </div>

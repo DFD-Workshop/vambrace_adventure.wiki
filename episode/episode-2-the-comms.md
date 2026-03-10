@@ -138,6 +138,6 @@ Danna, David, and Felipe review the tentative components and software tools need
 
 **Characters:** Danna, Felipe, David, ORION | **Published:** February 5, 2025 | **Wiki:** February 28, 2025
 
-[⬅️ Previous Episode](/https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-1-the-journey) | [🏠 Home](https://github.com/DFD-Workshop/vambrace_adventure/wiki) | [Next Episode ➡️](https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-3-the-tools)
+[⬅️ Previous Episode](episode-1-the-journey) | [🏠 Home](Home) | [Next Episode ➡️](episode-3-the-tools)
 
 </div>

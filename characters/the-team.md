@@ -68,7 +68,7 @@ Our multidisciplinary approach combines engineering rigor, design thinking, and 
 
 ## 🤖 Our Companion: ORION
 
-[Link to ORION's page](https://github.com/DFD-Workshop/vambrace_adventure/wiki/orion)
+[Link to ORION's page](orion)
 
 ---
 

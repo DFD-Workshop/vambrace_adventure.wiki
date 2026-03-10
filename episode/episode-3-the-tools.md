@@ -458,6 +458,6 @@ The next chapter of the Vambrace Adventure is in development. Stay tuned!
 
 **Characters:** David, Danna, Felipe and ORION | **Published:** TBD | **Wiki:** March 1, 2025
 
-[⬅️ Previous Episode](/https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-2-the-comms) | [🏠 Home](https://github.com/DFD-Workshop/vambrace_adventure/wiki) | [Next Episode ➡️](https://github.com/DFD-Workshop/vambrace_adventure/wiki/episode-4-the-node)
+[⬅️ Previous Episode](episode-2-the-comms) | [🏠 Home](Home) | [Next Episode ➡️](episode-4-the-node)
 
 </div>
