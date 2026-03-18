@@ -8,7 +8,7 @@
 ## 🎥 Watch the Short
 
 <div align="center">
-  
+
 ### English Version
 <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">
   <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_EN/maxresdefault.jpg" alt="Vambrace Adventure - Episode 4: The Node (English)" width="45%">
@@ -32,6 +32,129 @@ The team has the components, the topics, and the plan — now it's time to write
 
 ---
 
+## Using the ESP32 for the Vambrace
+
+This section covers everything needed to build, upload, and run the Vambrace firmware on your machine (PC, Laptop, RPi) via micro-ROS over Wi-Fi.
+
+---
+
+### 1. Configure Network Credentials
+
+The file `lib/vambrace_secret/vambrace_secret.hpp` holds your network credentials and is **gitignored** — you must create it locally before building.
+
+Copy the example template and fill in your values:
+
+```bash
+cp lib/vambrace_secret/vambrace_secret_ex.hpp lib/vambrace_secret/vambrace_secret.hpp
+```
+
+Then edit `vambrace_secret.hpp`:
+
+```cpp
+#define WIFI_SSID    "YOUR_NETWORK_NAME"
+#define WIFI_PASS    "YOUR_PASSWORD"
+#define AGENT_IP_STR "192.168.X.X"   // IP of the machine running the micro-ROS agent
+#define AGENT_PORT   8888
+```
+
+> To find your current IP, run `ip a` or `ifconfig`  on your machine.
+
+---
+
+### 2. Connect the ESP32 and Grant Port Access
+
+Plug the ESP32 into your computer via USB. Then grant read/write access to the serial port:
+
+```bash
+ls -al /dev | grep USB
+sudo chmod 666 /dev/ttyUSB0
+```
+
+> If the device appears as `/dev/ttyUSB1` or another port, adjust accordingly.
+
+---
+
+### 3. Verify the Upload Port in `platformio.ini`
+
+Open `platformio.ini` and confirm the `upload_port` matches your device:
+
+```ini
+[env:esp32doit-devkit-v1]
+...
+upload_port = /dev/ttyUSB0   ; change this if your port is different
+```
+
+To list available serial ports:
+
+```bash
+ls /dev/ttyUSB*
+```
+
+---
+
+### 4. Build and Upload the Firmware
+
+From the project root, build and upload to the ESP32:
+
+```bash
+# Build only
+pio run
+
+# Build and upload
+pio run --target upload
+
+# Build, upload, and open serial monitor
+pio run --target upload && pio device monitor --baud 115200
+```
+
+Or use the GUI on VS Code for the build and upload.
+
+On a successful upload you should see in the serial monitor:
+
+```bash
+Vambrace ESP32 started!
+Connected. IP: 192.168.X.X
+```
+
+---
+
+### 5. Run the micro-ROS Agent
+
+The micro-ROS agent must be running on ORION **before** powering up the ESP32, so it is ready to receive the connection.
+
+**Option A — Native (ROS 2 Jazzy installed on ORION):**
+
+```bash
+ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
+```
+
+**Option B — Docker (no ROS 2 installation required):**
+
+```bash
+docker run -it --rm --net=host microros/micro-ros-agent:jazzy udp4 --port 8888
+```
+
+> `--net=host` is required so the container can receive UDP packets from the ESP32 on the local network.
+
+---
+
+### 6. Verify the Connection
+
+Once the agent is running and the ESP32 is powered, verify that topics are being published from a separate terminal on your machine:
+
+```bash
+# List the nodes and /orion_vambrace_micro_ros should appear
+ros2 node list
+
+# List all active topics
+ros2 topic list
+
+# Echo velocity commands
+ros2 topic echo /mobile_base_controller/cmd_vel
+```
+
+---
+
 ## 💡 Lessons & Learnings
 
 ### Key Concept: The Three-Layer Architecture
@@ -39,7 +162,7 @@ The team has the components, the topics, and the plan — now it's time to write
 The vambrace code is split into three deliberate layers, each answering a different question:
 
 | Layer | File | Question it answers |
-|---|---|---|
+| --- | --- | --- |
 | **Logic** | `vambrace_app` | *What do we want to tell ORION?* |
 | **Addressing** | `vambrace_config` | *Where does each message go?* |
 | **Transport** | `vambrace_ros` | *How does the message actually travel?* |
@@ -169,7 +292,7 @@ void loop() {
 
 ## 🎯 Challenge Posed
 
-> *"For now, I am receiving fixed information. I hope you change that soon Felipe."* — ORION
+> *"I am receiving data, but it is just zeros or void."* — ORION
 
 For now, only the structures matters as this is the base of the rest of the application. Also, this will allow us to focus on the different elements integration without mixing them.
 
@@ -183,7 +306,7 @@ For now, only the structures matters as this is the base of the rest of the appl
 
 <div align="center">
 
-**Characters:** Danna, Felipe, David & ORION | **Date:** 2025-03-10
+**Characters:** Danna, Felipe, David & ORION | **Date:** 2025-03-18
 
 [⬅️ Previous: The Tools](episode-3-the-tools) | [🏠 Home](Home) | [Next ➡️: The Joystick](episode-5-the-joystick)
 
