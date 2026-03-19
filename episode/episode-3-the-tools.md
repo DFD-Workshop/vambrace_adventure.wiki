@@ -2,6 +2,8 @@
 
 > *Every adventure needs the right equipment / Toda aventura necesita el equipo correcto*
 
+**Commit and release version:** [Pre-Release: Episode 3 - The tools](https://github.com/DFD-Workshop/vambrace_adventure/releases/tag/0.3)
+
 ---
 
 ## 🎥 Watch the Short

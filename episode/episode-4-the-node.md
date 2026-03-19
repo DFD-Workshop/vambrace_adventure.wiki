@@ -3,6 +3,8 @@
 
 > *"Five channels. One wristband. One robot." / "Cinco canales. Un brazalete. Un robot."*
 
+**Commit and release version:** [Pre-Release: Episode 4 - The node](https://github.com/DFD-Workshop/vambrace_adventure/releases/tag/Season1_Episode4)
+
 ---
 
 ## 🎥 Watch the Short
@@ -10,17 +12,17 @@
 <div align="center">
 
 ### English Version
-<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">
-  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_EN/maxresdefault.jpg" alt="Vambrace Adventure - Episode 4: The Node (English)" width="45%">
+<a href="https://youtube.com/shorts/yXBNjODGA5o">
+  <img src="https://img.youtube.com/vi/yXBNjODGA5o/maxresdefault.jpg" alt="Vambrace Adventure - Episode 4: The Node (English)" width="45%">
 </a>
 
 ### Versión en Español
-<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">
-  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_ES/maxresdefault.jpg" alt="Vambrace Adventure - Episode 4: El Nodo (Español)" width="45%">
+<a href="https://youtube.com/shorts/4m8zHiZVZdo">
+  <img src="https://img.youtube.com/vi/4m8zHiZVZdo/maxresdefault.jpg" alt="Vambrace Adventure - Episode 4: El Nodo (Español)" width="45%">
 </a>
 
 <br><br>
-<strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">Ver en Español</a></strong>
+<strong>▶️ <a href="https://youtube.com/shorts/yXBNjODGA5o">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/4m8zHiZVZdo">Ver en Español</a></strong>
 
 </div>
 
