@@ -14,7 +14,7 @@ After all, every mandalorian needs vambraces.
 | 1 | [The journey](episode-1-the-journey) | ✅ Complete |
 | 2 | [The comms](episode-2-the-comms) | ✅ Complete |
 | 3 | [The tools](episode-3-the-tools) | ✅ Complete |
-| 4 | [The node](episode-4-the-node) | 📋 In development |
+| 4 | [The node](episode-4-the-node) | ✅ Complete |
 | 5 | [The joystick](episode-5-the-joystick) | 🔮 Coming soon |
 
 ## 🎯 What is this project?
