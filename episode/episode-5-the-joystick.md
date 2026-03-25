@@ -2,11 +2,40 @@
 
 > *Taking control of ORION — one axis at a time / Tomando el control de ORION — un eje a la vez*
 
+**Commit and release version:** [Pre-Release: Episode 5 - The joystick](https://github.com/DFD-Workshop/vambrace_adventure/releases/tag/Season1_Episode5)
+
+---
+
+## 🎥 Watch the Short
+
+<div align="center">
+
+### English Version
+<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">
+  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_EN/maxresdefault.jpg" alt="Vambrace Adventure - Episode 5: The Joystick (English)" width="45%">
+</a>
+
+### Versión en Español
+<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">
+  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_ES/maxresdefault.jpg" alt="Vambrace Adventure - Episode 5: El Joystick (Español)" width="45%">
+</a>
+
+<br><br>
+<strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">Ver en Español</a></strong>
+
+</div>
+
+---
+
+## 📖 Episode Description
+
+In this episode the vambrace comes alive: we wire an analog joystick to the ESP32 and integrate it with the micro-ROS node to send velocity commands (`cmd_vel`) to ORION. We face real hardware challenges (power supply, calibration, deadzone) and software challenges (timestamps, modular architecture) to make the robot respond to joystick movements.
+
 ---
 
 ## Before You Start
 
-> **Important:** Before proceeding with this episode, review the [project Wiki](../Home.md) to make sure your environment is properly configured.
+> **Important:** Before proceeding with this episode, review the [project Wiki](Home) to make sure your environment is properly configured.
 
 ### Prerequisites
 
@@ -46,24 +75,6 @@
    ```bash
    pio device monitor --baud 115200
    ```
-
----
-
-## Watch the Short
-
-<div align="center">
-  <a href="https://www.youtube.com/shorts/SHORT_VIDEO_ID">
-    <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID/maxresdefault.jpg" alt="Vambrace Adventure - Episode 5" width="70%">
-  </a>
-  <br><br>
-  <strong>▶️ <a href="https://www.youtube.com/shorts/SHORT_VIDEO_ID">Watch on YouTube Shorts</a></strong>
-</div>
-
----
-
-## Episode Description
-
-In this episode the vambrace comes alive: we wire an analog joystick to the ESP32 and integrate it with the micro-ROS node to send velocity commands (`cmd_vel`) to ORION. We face real hardware challenges (power supply, calibration, deadzone) and software challenges (timestamps, modular architecture) to make the robot respond to joystick movements.
 
 ---
 
@@ -290,7 +301,7 @@ Each module has a clear responsibility:
 
 ---
 
-## Lessons & Learnings
+## 💡 Lessons & Learnings
 
 ### Key Concept: Hardware-software integration in embedded systems
 
@@ -307,7 +318,7 @@ Connecting a peripheral to a microcontroller goes beyond wiring pins. It require
 
 ---
 
-## Challenge Posed
+## 🎯 Challenge Posed
 
 > *"The joystick can now move ORION... but how do we control its arms and emotions?"* — Felipe
 
@@ -315,9 +326,9 @@ With basic velocity teleoperation solved, the next challenge is integrating the 
 
 ---
 
-## Next Episode
+## ⏭️ Next Episode
 
-➡️ [Episode 6: The Potentiometers](Episode-6-The-Potentiometers.md)
+➡️ [Episode 6: The Potentiometers](episode-6-the-potentiometers)
 
 ---
 
@@ -325,6 +336,6 @@ With basic velocity teleoperation solved, the next challenge is integrating the 
 
 **Characters:** Felipe, David, Danna, ORION, Grogu | **Date:** 2026-03-23
 
-[⬅️ Episode 4: The Node](Episode-4-The-Node.md) | [🏠 Home](../Home.md) | [Episode 6: The Potentiometers ➡️](Episode-6-The-Potentiometers.md)
+[⬅️ Previous: The Node](episode-4-the-node) | [🏠 Home](Home) | [Next ➡️: The Potentiometers](episode-6-the-potentiometers)
 
 </div>
