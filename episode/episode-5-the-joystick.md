@@ -162,10 +162,11 @@ All joystick parameters were added to the centralized configuration file:
 // Joystick parameters
 #define JOY_DEADZONE    200           // raw ADC units around center
 #define JOY_CENTER      2048          // fallback center (12-bit ADC)
-#define JOY_MAX         2048          // max deviation from center
-#define MAX_LINEAR_VEL  1.0f          // m/s
-#define MAX_ANGULAR_VEL 2.0f          // rad/s
-#define JOY_SPRINT_GAIN 2.0f          // speed multiplier when button pressed
+#define JOY_MAX_DEVIATION 2048        // max deviation from center
+#define MAX_LINEAR_VEL    1.0f        // m/s
+#define MAX_ANGULAR_VEL   2.0f        // rad/s
+#define MAX_LINEAR_VEL_SPRINT  2.0f   // m/s (sprint)
+#define MAX_ANGULAR_VEL_SPRINT 4.0f   // rad/s (sprint)
 
 // Update intervals (ms)
 #define JOY_INTERVAL_MS 50            // 20 Hz
@@ -177,6 +178,7 @@ The joystick center varies between modules (it's not always 2048). An automatic 
 
 - Takes 32 readings from each axis while the joystick is at rest
 - Averages the readings to find the real center
+- Validates the result — if the center is too far from the expected value (±500 from 2048), it warns via Serial and falls back to the default
 - Prints calibrated values via Serial for verification
 
 ```cpp
@@ -184,7 +186,8 @@ void vambrace_hardware_init()
 {
     pinMode(JOY_BTN_PIN, INPUT_PULLUP);
 
-    long sum_x = 0, sum_y = 0;
+    long sum_x = 0;
+    long sum_y = 0;
     for (int i = 0; i < CALIBRATION_SAMPLES; i++)
     {
         sum_x += analogRead(JOY_X_PIN);
@@ -193,6 +196,13 @@ void vambrace_hardware_init()
     }
     joy_center_x = sum_x / CALIBRATION_SAMPLES;
     joy_center_y = sum_y / CALIBRATION_SAMPLES;
+
+    if (abs(joy_center_x - 2048) > 500 || abs(joy_center_y - 2048) > 500)
+    {
+        Serial.println("WARNING: Joystick center far from expected. Was the stick touched during boot?");
+        joy_center_x = JOY_CENTER;
+        joy_center_y = JOY_CENTER;
+    }
 }
 ```
 
@@ -208,8 +218,8 @@ float normalize(int raw, int center)
 
     int sign         = (centered > 0) ? 1 : -1;
     int adjusted     = abs(centered) - JOY_DEADZONE;   // subtract the deadzone
-    int usable_range = JOY_MAX - JOY_DEADZONE;         // reduced usable range
-    return sign * (float)adjusted / (float)usable_range;
+    int usable_range = JOY_MAX_DEVIATION - JOY_DEADZONE;   // reduced usable range
+    return (float)sign * (float)adjusted / (float)usable_range;
 }
 ```
 
@@ -219,33 +229,41 @@ float normalize(int raw, int center)
 
 ### 5. Sprint — Increased speed on button press
 
-Pressing the joystick button (SW) multiplies velocities by `JOY_SPRINT_GAIN` (2.0x):
+Pressing the joystick button (SW) switches to sprint velocities (`MAX_LINEAR_VEL_SPRINT` and `MAX_ANGULAR_VEL_SPRINT`):
 
 ```cpp
-float gain = (digitalRead(JOY_BTN_PIN) == LOW) ? JOY_SPRINT_GAIN : 1.0f;
-float linear_x  =  normalize(raw_y, joy_center_y) * MAX_LINEAR_VEL * gain;
-float angular_z = -normalize(raw_x, joy_center_x) * MAX_ANGULAR_VEL * gain;
+bool sprinting = (digitalRead(JOY_BTN_PIN) == LOW);
+float max_lin = sprinting ? MAX_LINEAR_VEL_SPRINT : MAX_LINEAR_VEL;
+float max_ang = sprinting ? MAX_ANGULAR_VEL_SPRINT : MAX_ANGULAR_VEL;
+
+float linear_x  = -normalize(raw_y, joy_center_y) * max_lin;
+float angular_z = -normalize(raw_x, joy_center_x) * max_ang;
 ```
 
 - Button released (HIGH): normal speed (1.0 m/s linear, 2.0 rad/s angular)
-- Button pressed (LOW): double speed (2.0 m/s linear, 4.0 rad/s angular)
+- Button pressed (LOW): sprint speed (2.0 m/s linear, 4.0 rad/s angular)
 - No debounce needed — it's not a toggle, it's a "hold to sprint" mechanic
 
 ### 6. NTP timestamps
 
 In Episode 4, the `TwistStamped` header used `millis()` for the timestamp. The problem: `millis()` counts from ESP32 boot (seconds: 0, 1, 2...) while ROS 2 uses real Unix time (seconds: ~1774000000). ORION's controller rejected the messages due to invalid timestamps.
 
-**Solution:** Sync the ESP32 clock via NTP after connecting to WiFi:
+**Solution:** Sync the ESP32 clock via NTP after connecting to WiFi, with a fallback if sync hasn't completed:
 
 ```cpp
 // In vambrace_micro_ros_connect_wifi(), after connecting:
 configTime(0, 0, "pool.ntp.org");
 
-// In publish, use gettimeofday() instead of millis():
-struct timeval tv;
-gettimeofday(&tv, NULL);
-msg_cmd_vel.header.stamp.sec     = (int32_t)tv.tv_sec;
-msg_cmd_vel.header.stamp.nanosec = (uint32_t)(tv.tv_usec * 1000);
+// In publish, use gettimeofday() only if NTP has synced:
+if (ntp_synced) {
+    struct timeval tv;
+    gettimeofday(&tv, NULL);
+    msg_cmd_vel.header.stamp.sec     = (int32_t)tv.tv_sec;
+    msg_cmd_vel.header.stamp.nanosec = (uint32_t)(tv.tv_usec * 1000);
+} else {
+    msg_cmd_vel.header.stamp.sec     = 0;
+    msg_cmd_vel.header.stamp.nanosec = 0;
+}
 ```
 
 ### 7. Updated frame ID
