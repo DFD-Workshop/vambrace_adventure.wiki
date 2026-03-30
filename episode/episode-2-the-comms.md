@@ -74,8 +74,8 @@ ORION uses five main topics to function:
 | Topic | Message Type | Purpose |
 | ----- | ------------ | ------- |
 | `/mobile_base_controller/cmd` | `geometry_msgs/msg/Twist` | Controls ORION's movement (linear and angular velocity) |
-| `/simple_left_arm_controller/cmd` | `std_msgs/msg/Float64MultiArray` | Commands for the left arm joint positions |
-| `/simple_right_arm_controller/cmd` | `std_msgs/msg/Float64MultiArray` | Commands for the right arm joint positions |
+| `/simple_left_arm_controller/commands` | `std_msgs/msg/Float64MultiArray` | Commands for the left arm joint positions |
+| `/simple_right_arm_controller/commands` | `std_msgs/msg/Float64MultiArray` | Commands for the right arm joint positions |
 | `/emotion` | `std_msgs/msg/Int32` | Sets ORION's emotional state/expression |
 | `/orion_response` | `std_msgs/msg/String` | Text-to-speech output from ORION |
 
@@ -91,7 +91,7 @@ ORION uses five main topics to function:
 ```bash
 [Joystick on Vambrace] → publishes to → /mobile_base_controller/cmd_vel → ORION moves
 
-[Potentiometers] → publish to → /simple_left_arm_controller/cmd → Left arm adjusts
+[Potentiometers] → publish to → /simple_left_arm_controller/commands → Left arm adjusts
 
 [Membrane Keyboard] → publishes to → /emotion/int → ORION expresses emotion
 ```

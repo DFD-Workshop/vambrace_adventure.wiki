@@ -19,7 +19,7 @@ After all, every mandalorian needs vambraces.
 
 ## 🎯 What is this project?
 
-A teleoperation vambrace based on ESP32 that communicates with ORION via µ-ROS to the base command velocity (/mobile_base_controller/cmd_vel), arms (/simple_left_arm_controller/cmd & simple_right_arm_controller/cmd), emotions (/emotion/int) and voice (/orion_response).
+A teleoperation vambrace based on ESP32 that communicates with ORION via µ-ROS to the base command velocity (/mobile_base_controller/cmd_vel), arms (/simple_left_arm_controller/commands & simple_right_arm_controller/commands), emotions (/emotion/int) and voice (/orion_response).
 
 ## 🚀 Quick Start
 
