@@ -10,6 +10,7 @@
 - [Ep. 3 - The Tools ⚙️](episode-3-the-tools)
 - [Ep. 4 - The Node 📡](episode-4-the-node)
 - [Ep. 5 - The Joystick 🕹️](episode-5-the-joystick)
+- [Ep. 6 - The Potentiometers 🎛️](episode-6-the-potentiometers)
 
 ## 👥 Characters
 

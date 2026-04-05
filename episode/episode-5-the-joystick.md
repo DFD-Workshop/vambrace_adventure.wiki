@@ -2,7 +2,7 @@
 
 > *Taking control of ORION — one axis at a time / Tomando el control de ORION — un eje a la vez*
 
-**Commit and release version:** [Pre-Release: Episode 5 - The joystick](https://github.com/DFD-Workshop/vambrace_adventure/releases/tag/Season1_Episode5)
+**Commit and release version:** [Release: Episode 5 - The joystick](https://github.com/DFD-Workshop/vambrace_adventure/releases/tag/Season1_Episode5)
 
 ---
 
@@ -11,17 +11,17 @@
 <div align="center">
 
 ### English Version
-<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">
-  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_EN/maxresdefault.jpg" alt="Vambrace Adventure - Episode 5: The Joystick (English)" width="45%">
+<a href="https://youtube.com/shorts/pt6MXLPrA1o">
+  <img src="https://img.youtube.com/vi/pt6MXLPrA1o/maxresdefault.jpg" alt="Vambrace Adventure - Episode 5: The Joystick (English)" width="45%">
 </a>
 
 ### Versión en Español
-<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">
-  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_ES/maxresdefault.jpg" alt="Vambrace Adventure - Episode 5: El Joystick (Español)" width="45%">
+<a href="https://youtube.com/shorts/jUR-owbl1EM">
+  <img src="https://img.youtube.com/vi/jUR-owbl1EM/maxresdefault.jpg" alt="Vambrace Adventure - Episode 5: El Joystick (Español)" width="45%">
 </a>
 
 <br><br>
-<strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">Ver en Español</a></strong>
+<strong>▶️ <a href="https://youtube.com/shorts/pt6MXLPrA1o">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/jUR-owbl1EM">Ver en Español</a></strong>
 
 </div>
 
