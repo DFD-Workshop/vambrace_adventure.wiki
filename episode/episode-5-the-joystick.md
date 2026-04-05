@@ -43,23 +43,26 @@ In this episode the vambrace comes alive: we wire an analog joystick to the ESP3
    ```cpp
    #define WIFI_SSID "YOUR_NETWORK"
    #define WIFI_PASS "YOUR_PASSWORD"
-   #define AGENT_IP_STR "192.168.X.X"   // IP of ORION's computer
+   #define AGENT_IP_STR "192.168.X.X"   // IP of agent's computer
    #define AGENT_PORT 8888
    ```
 
 2. **Connect the joystick to the ESP32** (see wiring section below).
 
 3. **Build and upload the firmware:**
+
    ```bash
    cd firmware && pio run --target upload
    ```
 
 4. **Start the micro-ROS agent on ORION:**
+
    ```bash
    ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
    ```
 
 5. **Verify connection:**
+
    ```bash
    # List topics — /mobile_base_controller/cmd_vel should appear
    ros2 topic list
@@ -72,6 +75,7 @@ In this episode the vambrace comes alive: we wire an analog joystick to the ESP3
    ```
 
 6. **Serial monitor** (to see calibration and debug output):
+
    ```bash
    pio device monitor --baud 115200
    ```
@@ -338,9 +342,9 @@ Connecting a peripheral to a microcontroller goes beyond wiring pins. It require
 
 ## 🎯 Challenge Posed
 
-> *"The joystick can now move ORION... but how do we control its arms and emotions?"* — Felipe
+> *"(ORION crashes) Wel... next time will be the arms... I guess"* — Danna
 
-With basic velocity teleoperation solved, the next challenge is integrating the remaining peripherals: potentiometers for the arms, membrane keypad for emotions and commands, buttons for actions, and a toggle system to safely enable/disable publishing (deadman switch pattern).
+With basic velocity teleoperation solved, the next challenge is integrating the remaining peripherals: potentiometers for the arms, membrane keypad for emotions and commands, buttons for actions, and a toggle system to safely enable/disable publishing to prevent undesired actions when not using the vambrace.
 
 ---
 
@@ -352,7 +356,7 @@ With basic velocity teleoperation solved, the next challenge is integrating the 
 
 <div align="center">
 
-**Characters:** Felipe, David, Danna, ORION, Grogu | **Date:** 2026-03-23
+**Characters:** Felipe, David, Danna, ORION | **Date:** 2026-04-05
 
 [⬅️ Previous: The Node](episode-4-the-node) | [🏠 Home](Home) | [Next ➡️: The Potentiometers](episode-6-the-potentiometers)
 
