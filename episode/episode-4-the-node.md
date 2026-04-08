@@ -5,6 +5,16 @@
 
 **Commit and release version:** [Pre-Release: Episode 4 - The node](https://github.com/DFD-Workshop/vambrace_adventure/releases/tag/Season1_Episode4)
 
+## 📑 Contents
+
+- [🎥 Watch the Short](#watch-the-short)
+- [📖 Episode Description](#episode-description)
+- [Using the ESP32 for the Vambrace](#using-the-esp32-for-the-vambrace)
+- [💡 Lessons & Learnings](#lessons--learnings)
+- [🔬 Micro-ROS Under the Hood](#micro-ros-under-the-hood)
+- [🎯 Challenge Posed](#challenge-posed)
+- [⏭️ Next Episode](#next-episode)
+
 ---
 
 ## 🎥 Watch the Short

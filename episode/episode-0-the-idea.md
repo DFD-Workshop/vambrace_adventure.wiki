@@ -2,6 +2,13 @@
 
 > *When creativity sparks, adventures begin / Cuando la creatividad surge, las aventuras comienzan*
 
+## 📑 Contents
+
+- [🎥 Watch the Short](#watch-the-short)
+- [📖 Episode Description](#episode-description)
+- [💡 Lessons & Learnings](#lessons--learnings)
+- [🎯 Challenge Posed](#challenge-posed)
+
 ---
 
 ## 🎥 Watch the Short

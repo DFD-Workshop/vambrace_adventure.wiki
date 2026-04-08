@@ -2,6 +2,16 @@
 
 > *Understanding the language that connects minds and machines / Entendiendo el lenguaje que conecta mentes y máquinas*
 
+## 📑 Contents
+
+- [🎥 Watch the Short](#watch-the-short)
+- [📖 Episode Description](#episode-description)
+- [💡 Lessons & Learnings](#lessons--learnings)
+- [🔧 Technical Highlights](#technical-highlights)
+- [📚 Learning Resources](#learning-resources)
+- [🎯 Challenge Posed](#challenge-posed)
+- [⏭️ Next Episode](#next-episode)
+
 ---
 
 ## 🎥 Watch the Short

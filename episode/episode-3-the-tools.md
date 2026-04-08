@@ -4,6 +4,25 @@
 
 **Commit and release version:** [Pre-Release: Episode 3 - The tools](https://github.com/DFD-Workshop/vambrace_adventure/releases/tag/0.3)
 
+## 📑 Contents
+
+- [🎥 Watch the Short](#watch-the-short)
+- [📖 Episode Description](#episode-description)
+- [🛠️ Hardware Components](#hardware-components)
+- [💻 Software Stack](#software-stack)
+- [📋 Installation Guide](#installation-guide)
+  - [Ubuntu 24.04 LTS](#ubuntu-2404-lts)
+  - [Visual Studio Code](#visual-studio-code)
+  - [PlatformIO](#platformio)
+  - [ROS 2 Jazzy Jalisco](#ros-2-jazzy-jalisco)
+  - [Docker Engine](#docker-engine)
+  - [micro-ROS](#micro-ros)
+  - [Full Environment Verification](#full-environment-verification)
+- [📚 References & Additional Resources](#references--additional-resources)
+- [💡 Lessons & Learnings](#lessons--learnings)
+- [🎯 Challenge Posed](#challenge-posed)
+- [⏭️ Next Episode](#next-episode)
+
 ---
 
 ## 🎥 Watch the Short

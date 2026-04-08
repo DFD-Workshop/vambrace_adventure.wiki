@@ -2,6 +2,14 @@
 
 > *From technical diagrams to adventure maps / De diagramas técnicos a mapas de aventura*
 
+## 📑 Contents
+
+- [🎥 Watch the Short](#watch-the-short)
+- [📖 Episode Description](#episode-description)
+- [💡 Lessons & Learnings](#lessons--learnings)
+- [🎯 Challenge Posed](#challenge-posed)
+- [⏭️ Next Episode](#next-episode)
+
 ---
 
 ## 🎥 Watch the Short

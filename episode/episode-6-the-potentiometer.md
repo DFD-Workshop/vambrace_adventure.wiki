@@ -5,6 +5,17 @@
 
 **Commit and release version:** [Release: Episode 6 - The potentiometer](pending)
 
+## 📑 Contents
+
+- [🎥 Watch the Short](#watch-the-short)
+- [📖 Episode Description](#episode-description)
+- [🚀 Usage](#usage)
+- [🔄 Changes from Episode 5](#changes-from-episode-5)
+- [💡 Lessons & Learnings](#lessons--learnings)
+- [🔌 Vambrace Connections Up to This Episode](#vambrace-connections-up-to-this-episode)
+- [🎯 Challenge Posed](#challenge-posed)
+- [⏭️ Next Episode](#next-episode)
+
 ---
 
 ## 🎥 Watch the Short
@@ -131,13 +142,6 @@ ros2 topic echo /simple_right_arm_controller/commands
 ```
 
 Expected output per message (one position value in radians, range −1.047 to +1.047) of type **std_msgs/msg/Float64MultiArray**
-
-Check publishing rate (target: ~20 Hz):
-
-```bash
-ros2 topic hz /simple_left_arm_controller/commands
-ros2 topic hz /simple_right_arm_controller/commands
-```
 
 ---
 

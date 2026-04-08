@@ -4,6 +4,17 @@
 
 **Commit and release version:** [Release: Episode 5 - The joystick](https://github.com/DFD-Workshop/vambrace_adventure/releases/tag/Season1_Episode5)
 
+## 📑 Contents
+
+- [🎥 Watch the Short](#watch-the-short)
+- [📖 Episode Description](#episode-description)
+- [Before You Start](#before-you-start)
+- [Joystick Wiring to the ESP32](#joystick-wiring-to-the-esp32)
+- [Changes from Episode 4 (The Node)](#changes-from-episode-4-the-node)
+- [💡 Lessons & Learnings](#lessons--learnings)
+- [🎯 Challenge Posed](#challenge-posed)
+- [⏭️ Next Episode](#next-episode)
+
 ---
 
 ## 🎥 Watch the Short
