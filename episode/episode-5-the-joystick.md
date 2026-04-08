@@ -342,7 +342,7 @@ Connecting a peripheral to a microcontroller goes beyond wiring pins. It require
 
 ## 🎯 Challenge Posed
 
-> *"(ORION crashes) Wel... next time will be the arms... I guess"* — Danna
+> *"(ORION crashes) Well... next time will be the arms... I guess"* — Danna
 
 With basic velocity teleoperation solved, the next challenge is integrating the remaining peripherals: potentiometers for the arms, membrane keypad for emotions and commands, buttons for actions, and a toggle system to safely enable/disable publishing to prevent undesired actions when not using the vambrace.
 
