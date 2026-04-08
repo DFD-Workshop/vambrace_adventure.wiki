@@ -15,7 +15,9 @@ After all, every mandalorian needs vambraces.
 | 2 | [The comms](episode-2-the-comms) | ✅ Complete |
 | 3 | [The tools](episode-3-the-tools) | ✅ Complete |
 | 4 | [The node](episode-4-the-node) | ✅ Complete |
-| 5 | [The joystick](episode-5-the-joystick) | 🔮 Coming soon |
+| 5 | [The joystick](episode-5-the-joystick) | ✅ Complete |
+| 6 | [The potentiometers](episode-6-the-potentiometer) | 📋 In development |
+| 7 | [The emotions](episode-7-the-emotions) | 🔮 Coming soon |
 
 ## 🎯 What is this project?
 

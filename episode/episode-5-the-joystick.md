@@ -350,7 +350,7 @@ With basic velocity teleoperation solved, the next challenge is integrating the 
 
 ## ⏭️ Next Episode
 
-➡️ [Episode 6: The Potentiometers](episode-6-the-potentiometers)
+➡️ [Episode 6: The Potentiometers](episode-6-the-potentiometer)
 
 ---
 
@@ -358,6 +358,6 @@ With basic velocity teleoperation solved, the next challenge is integrating the 
 
 **Characters:** Felipe, David, Danna, ORION | **Date:** 2026-04-05
 
-[⬅️ Previous: The Node](episode-4-the-node) | [🏠 Home](Home) | [Next ➡️: The Potentiometers](episode-6-the-potentiometers)
+[⬅️ Previous: The Node](episode-4-the-node) | [🏠 Home](Home) | [Next ➡️: The Potentiometers](episode-6-the-potentiometer)
 
 </div>

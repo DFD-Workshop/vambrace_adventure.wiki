@@ -3,23 +3,34 @@
 > *"Give ORION control of its arms — two knobs, two joints, zero complications."*
 > *"Dale a ORION el control de sus brazos — dos perillas, dos articulaciones, cero complicaciones."*
 
+**Commit and release version:** [Release: Episode 6 - The potentiometer](pending)
+
 ---
 
 ## 🎥 Watch the Short
 
 <div align="center">
-  <a href="https://www.youtube.com/shorts/SHORT_VIDEO_ID">
-    <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID/maxresdefault.jpg" alt="Vambrace Adventure - Episode 6" width="70%">
-  </a>
-  <br><br>
-  <strong>▶️ <a href="https://www.youtube.com/shorts/SHORT_VIDEO_ID">Watch on YouTube Shorts</a></strong>
+
+### English Version
+<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">
+  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_EN/maxresdefault.jpg" alt="Vambrace Adventure - Episode 6: The Potentiometers (English)" width="45%">
+</a>
+
+### Versión en Español
+<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">
+  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_ES/maxresdefault.jpg" alt="Vambrace Adventure - Episode 6: Los Potenciómetros (Español)" width="45%">
+</a>
+
+<br><br>
+<strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">Ver en Español</a></strong>
+
 </div>
 
 ---
 
 ## 📖 Episode Description
 
-The team connects two potentiometers to the Vambrace to control ORION's arms in real time. Each potentiometer maps its analog position to an angle in radians, published directly to the arm controllers. A curious detail emerges: the left arm logic is intentionally inverted — and there is a good reason behind it.
+Felipe worked previously on the potentiometer along with ORION and left for a moment, Danna taking advantage of this to explore the updates and ORION encourage her to test it (just no moving the joystick as ORION is on a table and doesn't want to fall). Danna is amazed, and at that moment David and Felipe appear, Felipe seems proud that it works well and David just wanted to ensure he will be the next testing it.
 
 ---
 
@@ -41,7 +52,7 @@ ADC [0 ──────────── 2048 ──────────�
 
 ORION's servos have their Z axes pointing in opposite directions for the left and right arms. This means the same positive position value raises one arm but lowers the other.
 
-To make the experience intuitive — **turning either potentiometer clockwise raises the corresponding arm** — the left arm receives the negated value:
+To make the experience intuitive, so turning either potentiometer clockwise raises the corresponding arm; therefore, the left arm receives the negated value:
 
 ```cpp
 cmd.setLeftArm({ -map_pot_to_arm(read_pot_avg(POT_LEFT_ARM_PIN)) });
@@ -53,7 +64,7 @@ Without this negation, turning both potentiometers clockwise would move one arm 
 ### What We Learned:
 
 - **Linear ADC → radians mapping:** the formula `lower + (raw / max) * (upper - lower)` is the universal pattern for converting any analog sensor to physical units.
-- **Axis inversion by robot geometry:** when two actuators are physically symmetric but their reference axes point in opposite directions, negating one of the values is the simplest and most readable solution.
+- **Axis inversion by robot geometry:** when two actuators are physically symmetric but their reference axes point in opposite directions, negating one of the values is the simplest and most readable solution for a teleoperation.
 - **ADC sample averaging:** the ESP32 has a noisy ADC, especially with WiFi active. Averaging 4 consecutive readings halves the noise with no perceptible latency.
 - **Independent publishing per topic:** each of ORION's arm controllers listens on its own topic and expects a `Float64MultiArray` with a single element — the angle in radians.
 
@@ -71,7 +82,7 @@ Without this negation, turning both potentiometers clockwise would move one arm 
 ### Joystick (Ep. 5)
 
 | ESP32 Pin | GPIO | Signal | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ADC1_CH6 | 34 | VRx | X axis — angular velocity |
 | ADC1_CH7 | 35 | VRy | Y axis — linear velocity |
 | GPIO 32 | 32 | SW | Sprint button (INPUT_PULLUP) |
@@ -79,43 +90,60 @@ Without this negation, turning both potentiometers clockwise would move one arm 
 ### Potentiometers (Ep. 6)
 
 | ESP32 Pin | GPIO | Signal | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ADC1_CH5 | 33 | WIPER | Left arm potentiometer |
 | ADC1_CH0 | 36 | WIPER | Right arm potentiometer (input-only) |
 
-### Wiring Diagram (potentiometers)
+### Wiring Diagram
 
 ```
-3.3V ──┬── VCC (left pot)
-       └── VCC (right pot)
+Joystick Module          ESP32 DevKit V1.0
+┌──────────────┐         ┌──────────────────┐
+│ VCC ─────────┼────────→│ 3.3V             │
+│ GND ─────────┼────────→│ GND              │
+│ VRx ─────────┼────────→│ GPIO 34 (ADC1)   │
+│ VRy ─────────┼────────→│ GPIO 35 (ADC1)   │
+│ SW  ─────────┼────────→│ GPIO 32          │
+└──────────────┘         └──────────────────┘
 
-GPIO33 ─── WIPER (left pot)
-GPIO36 ─── WIPER (right pot)
+Left Arm Potentiometer   ESP32 DevKit V1.0
+┌──────────────┐         ┌──────────────────┐
+│ VCC ─────────┼────────→│ 3.3V             │
+│ GND ─────────┼────────→│ GND              │
+│ WIPER ───────┼────────→│ GPIO 33 (ADC1)   │
+└──────────────┘         └──────────────────┘
 
-GND ───┬── GND (left pot)
-       └── GND (right pot)
+Right Arm Potentiometer  ESP32 DevKit V1.0
+┌──────────────┐         ┌──────────────────┐
+│ VCC ─────────┼────────→│ 3.3V             │
+│ GND ─────────┼────────→│ GND              │
+│ WIPER ───────┼────────→│ GPIO 36 (ADC1)   │
+└──────────────┘         └──────────────────┘
 ```
+
+You may need the help of a protoboard/breadboard or an expansion board to make connections.
 
 ---
 
 ## 🎯 Challenge Posed
 
-> *"The arms move... but what happens if I drop the bracelet and need to stop everything instantly?"*
+> *" This is so cool! - Danna "*
+> *" You can actually move my arms! - ORION "*
 
-The Vambrace can now control movement and position. The next step is safety: a button system that enables and disables each publishing channel independently, and an e-stop that halts ORION immediately regardless of what it is doing.
+The Vambrace can now control movement of the base platform and position of the arms. The next step is emotions: the implementation of part of a 4x4 membrane keyboard to control the display of emotion.
 
 ---
 
 ## ⏭️ Next Episode
 
-➡️ [Episode 7: The Buttons](Episode-7-The-Buttons.md)
+➡️ [Episode 7: The Emotions](episode-7-the-emotions)
 
 ---
 
 <div align="center">
 
-**Characters:** Felipe, David, Danna | **Date:** 2026-04-08
+**Characters:** Danna, ORION, David and Felipe | **Date:** 2026-04-08
 
-[⬅️ Episode 5: The Joystick](Episode-5-The-Joystick.md) | [🏠 Home](../Home.md) | [Episode 7: The Buttons ➡️](Episode-7-The-Buttons.md)
+[⬅️ Previous: The Joystick](episode-5-the-joystick) | [🏠 Home](Home) | [Next ➡️: The Emotions](episode-7-the-emotions)
 
 </div>
