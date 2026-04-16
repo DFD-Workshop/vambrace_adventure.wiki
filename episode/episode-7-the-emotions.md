@@ -5,6 +5,17 @@
 
 **Commit and release version:** [Release: Episode 7 - The Emotions](pending)
 
+## 📑 Contents
+
+- [🎥 Watch the Short](#watch-the-short)
+- [📖 Episode Description](#episode-description)
+- [🚀 Usage](#usage)
+- [🔄 Changes from Episode 6](#changes-from-episode-6)
+- [💡 Lessons & Learnings](#lessons--learnings)
+- [🔌 Vambrace Connections Up to This Episode](#vambrace-connections-up-to-this-episode)
+- [🎯 Challenge Posed](#challenge-posed)
+- [⏭️ Next Episode](#next-episode)
+
 ---
 
 ## 🎥 Watch the Short
@@ -28,11 +39,38 @@
 
 ---
 
+## 📖 Episode Description
+
+With movement and arm control already working, the team turns ORION's face into a communication tool. Felipe wires the 4×4 membrane keypad to the Vambrace — but not before running into a surprising hardware limitation that forces the team to rethink which ESP32 pins can actually be used as inputs.
+
+---
+
 ## 🚀 Usage
 
-> **Note:** Wiring details for all components are in the [Connections section](#-vambrace-connections-up-to-this-episode) below.
+> **Note:** Wiring details for all components are in the [Connections section](#vambrace-connections-up-to-this-episode) below.
 
-### 1. Flash the firmware
+### 1. Configure WiFi credentials
+
+Copy the example template and fill in your values:
+
+```bash
+cp lib/vambrace_secret/vambrace_secret_ex.hpp lib/vambrace_secret/vambrace_secret.hpp
+```
+
+Then edit `vambrace_secret.hpp`:
+
+```cpp
+#define WIFI_SSID    "YOUR_NETWORK_NAME"
+#define WIFI_PASS    "YOUR_PASSWORD"
+#define AGENT_IP_STR "192.168.X.X"   // IP of the machine running the micro-ROS agent
+#define AGENT_PORT   8888
+```
+
+### 2. Connect the 4×4 membrane keypad to the ESP32
+
+Wire the keypad following the [Wiring Diagram](#wiring-diagram) in the Connections section below.
+
+### 3. Flash the firmware
 
 ```bash
 pio run --target upload
@@ -49,13 +87,13 @@ Joystick calibrated: center_x=XXXX, center_y=XXXX
 Hardware initialized.
 ```
 
-### 2. Start the µ-ROS agent on ORION
+### 4. Start the µ-ROS agent on ORION
 
 ```bash
 ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
 ```
 
-### 3. Verify emotion publishing
+### 5. Verify emotion publishing
 
 Press keys `1`–`8` on the keypad and verify the emotion index changes:
 
@@ -74,9 +112,51 @@ The topic only publishes when a key is pressed — it does not publish continuou
 
 ---
 
-## 📖 Episode Description
+## 🔄 Changes from Episode 6
 
-With movement and arm control already working, the team turns ORION's face into a communication tool. Felipe wires the 4×4 membrane keypad to the Vambrace — but not before running into a surprising hardware limitation that forces the team to rethink which ESP32 pins can actually be used as inputs.
+### New in `vambrace_config.hpp`
+
+```cpp
+// 4x4 Membrane keypad pins
+#define KEYPAD_ROW0_PIN    21     // module pin 1 → row 0 (1 2 3 A)
+#define KEYPAD_ROW1_PIN    19     // module pin 2 → row 1 (4 5 6 B)
+#define KEYPAD_ROW2_PIN    18     // module pin 3 → row 2 (7 8 9 C)
+#define KEYPAD_ROW3_PIN     5     // module pin 4 → row 3 (* 0 # D)
+#define KEYPAD_COL0_PIN    13     // module pin 5 → col 0 (1 4 7 *)
+#define KEYPAD_COL1_PIN    14     // module pin 6 → col 1 (2 5 8 0)
+#define KEYPAD_COL2_PIN    25     // module pin 7 → col 2 (3 6 9 #)
+#define KEYPAD_COL3_PIN    26     // module pin 8 → col 3 (A B C D)
+#define KEYPAD_DEBOUNCE_MS  50
+#define KEYPAD_INTERVAL_MS 100
+```
+
+### New in `vambrace_app.hpp` / `vambrace_app.cpp`
+
+| Addition | Purpose |
+| --- | --- |
+| `char keypress_` field | Stores the last detected key |
+| `setKeypress(char key)` | Called by hardware on valid keypress |
+| `keypress() const` | Read-only access for the ROS layer |
+| `clearKeypress()` | Called by ROS after publishing |
+
+### New in `vambrace_hardware.cpp`
+
+| Addition | Purpose |
+| --- | --- |
+| `KEYPAD_MAP[4][4]` | Maps row/col index to key character |
+| `KEYPAD_ROWS[4]` / `KEYPAD_COLS[4]` | Pin arrays for scan loop |
+| `scan_keypad()` | Matrix scan — returns pressed key or `'\0'` |
+| Keypad init in `vambrace_hardware_init()` | Sets row pins as OUTPUT HIGH, col pins as INPUT_PULLUP |
+| Keypad scan in `vambrace_hardware_update()` | 10 Hz scan with debounce |
+
+### Changed in `vambrace_ros.cpp`
+
+Emotion publish moved from unconditional to keypress-gated — only fires when `cmd.keypress()` is in range `'1'`–`'8'`.
+
+### No changes to
+
+- `main.cpp`
+- `vambrace_ros.cpp` publisher initialization
 
 ---
 
@@ -291,7 +371,7 @@ The Vambrace now controls movement, arms, and expression. The next challenge is 
 
 ## ⏭️ Next Episode
 
-➡️ [Episode 8: The Defaults](episode-8-the-defaults)
+➡️ [Episode 8: The Actions](episode-8-the-actions)
 
 ---
 
@@ -299,6 +379,6 @@ The Vambrace now controls movement, arms, and expression. The next challenge is 
 
 **Characters:** Felipe, David, Danna, ORION | **Date:** 2026-04-16
 
-[⬅️ Previous: The Potentiometers](episode-6-wiki) | [🏠 Home](Home) | [Next ➡️: The Defaults](episode-8-the-defaults)
+[⬅️ Previous: The Potentiometers](episode-6-the-potentiometer) | [🏠 Home](Home) | [Next ➡️: The Actions](episode-8-the-actions)
 
 </div>
