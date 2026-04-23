@@ -3,7 +3,7 @@
 > *"Give ORION control of its arms — two knobs, two joints, zero complications."*
 > *"Dale a ORION el control de sus brazos — dos perillas, dos articulaciones, cero complicaciones."*
 
-**Commit and release version:** [Release: Episode 6 - The potentiometer](pending)
+**Commit and release version:** [Release: Episode 6 - The potentiometer](https://github.com/DFD-Workshop/vambrace_adventure/releases/tag/Season1_Episode6)
 
 ## 📑 Contents
 
@@ -23,17 +23,17 @@
 <div align="center">
 
 ### English Version
-<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">
-  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_EN/maxresdefault.jpg" alt="Vambrace Adventure - Episode 6: The Potentiometers (English)" width="45%">
+<a href="https://youtube.com/shorts/4BC47FxFEvA">
+  <img src="https://img.youtube.com/vi/4BC47FxFEvA/maxresdefault.jpg" alt="Vambrace Adventure - Episode 6: The Potentiometers (English)" width="45%">
 </a>
 
 ### Versión en Español
-<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">
-  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_ES/maxresdefault.jpg" alt="Vambrace Adventure - Episode 6: Los Potenciómetros (Español)" width="45%">
+<a href="https://youtube.com/shorts/onuhb8-ZH10">
+  <img src="https://img.youtube.com/vi/onuhb8-ZH10/maxresdefault.jpg" alt="Vambrace Adventure - Episode 6: Los Potenciómetros (Español)" width="45%">
 </a>
 
 <br><br>
-<strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">Ver en Español</a></strong>
+<strong>▶️ <a href="https://youtube.com/shorts/4BC47FxFEvA">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/onuhb8-ZH10">Ver en Español</a></strong>
 
 </div>
 
