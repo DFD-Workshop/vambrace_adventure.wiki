@@ -112,54 +112,6 @@ The topic only publishes when a key is pressed — it does not publish continuou
 
 ---
 
-## 🔄 Changes from Episode 6
-
-### New in `vambrace_config.hpp`
-
-```cpp
-// 4x4 Membrane keypad pins
-#define KEYPAD_ROW0_PIN    21     // module pin 1 → row 0 (1 2 3 A)
-#define KEYPAD_ROW1_PIN    19     // module pin 2 → row 1 (4 5 6 B)
-#define KEYPAD_ROW2_PIN    18     // module pin 3 → row 2 (7 8 9 C)
-#define KEYPAD_ROW3_PIN     5     // module pin 4 → row 3 (* 0 # D)
-#define KEYPAD_COL0_PIN    13     // module pin 5 → col 0 (1 4 7 *)
-#define KEYPAD_COL1_PIN    14     // module pin 6 → col 1 (2 5 8 0)
-#define KEYPAD_COL2_PIN    25     // module pin 7 → col 2 (3 6 9 #)
-#define KEYPAD_COL3_PIN    26     // module pin 8 → col 3 (A B C D)
-#define KEYPAD_DEBOUNCE_MS  50
-#define KEYPAD_INTERVAL_MS 100
-```
-
-### New in `vambrace_app.hpp` / `vambrace_app.cpp`
-
-| Addition | Purpose |
-| --- | --- |
-| `char keypress_` field | Stores the last detected key |
-| `setKeypress(char key)` | Called by hardware on valid keypress |
-| `keypress() const` | Read-only access for the ROS layer |
-| `clearKeypress()` | Called by ROS after publishing |
-
-### New in `vambrace_hardware.cpp`
-
-| Addition | Purpose |
-| --- | --- |
-| `KEYPAD_MAP[4][4]` | Maps row/col index to key character |
-| `KEYPAD_ROWS[4]` / `KEYPAD_COLS[4]` | Pin arrays for scan loop |
-| `scan_keypad()` | Matrix scan — returns pressed key or `'\0'` |
-| Keypad init in `vambrace_hardware_init()` | Sets row pins as OUTPUT HIGH, col pins as INPUT_PULLUP |
-| Keypad scan in `vambrace_hardware_update()` | 10 Hz scan with debounce |
-
-### Changed in `vambrace_ros.cpp`
-
-Emotion publish moved from unconditional to keypress-gated — only fires when `cmd.keypress()` is in range `'1'`–`'8'`.
-
-### No changes to
-
-- `main.cpp`
-- `vambrace_ros.cpp` publisher initialization
-
----
-
 ## 💡 Lessons & Learnings
 
 ### Key Concept: Matrix scanning
@@ -174,7 +126,7 @@ R2 [ 7  ][ 8  ][ 9  ][ C  ]
 R3 [ *  ][ 0  ][ #  ][ D  ]
 ```
 
-The scan drives one row LOW at a time while all others stay HIGH. If a column reads LOW, it means the key at that intersection is being pressed. This is repeated for each row at 10 Hz.
+The scan drives one row LOW at a time while all others stay HIGH. If a column reads LOW, it means the key at that intersection is being pressed. This is repeated for each row at 20 Hz.
 
 ### Why GPIO 2 and GPIO 4 were discarded
 
@@ -219,10 +171,12 @@ if (cmd.keypress() >= '1' && cmd.keypress() <= '8')
 - **Events vs. continuous state:** some topics should only publish on change, not on every loop iteration.
 - **Producer/consumer pattern:** the module that writes data should not be the one that clears it — only the consumer knows when it's done.
 - **Debounce:** mechanical contacts bounce for ~10–50ms when pressed. Without debounce, a single keypress registers as dozens of events. A timestamp comparison (`now - last_keypress_ms >= KEYPAD_DEBOUNCE_MS`) filters the noise.
+- **Anti-ghosting via confirmation scan:** debounce prevents a key from repeating within 50ms, but does NOT prevent phantom keys caused by simultaneous presses. A ghost occurs when two keys share a row or column — the scan incorrectly reports a third key at their intersection. The fix: after detecting a key, wait 5ms and scan again. Only accept the keypress if both scans return the same key.
+- **Transition-based detection:** polling for a non-null key on every scan causes re-fires if the user holds a key across multiple scan cycles. Tracking `last_scanned_key` and only acting when the detected key *changes* (press or release) ensures exactly one event per physical keypress, regardless of how long the key is held.
 
 ### Technical Highlights:
 
-- Keypad scans at **10 Hz** (`KEYPAD_INTERVAL_MS = 100`) — fast enough for human interaction, light on CPU.
+- Keypad scans at **20 Hz** (`KEYPAD_INTERVAL_MS = 50`) — aligned with joystick and potentiometer polling to eliminate variable latency.
 - Debounce window of **50ms** (`KEYPAD_DEBOUNCE_MS`) — ignores repeated triggers within that window.
 - `TeleoperationCmd` extended with `setKeypress()`, `keypress()`, `clearKeypress()` — hardware and ROS layers remain independent.
 - `vambrace_hardware` stores the raw char (`'1'`–`'8'`). `vambrace_ros` maps it to the emotion index (`0`–`7`). Neither module knows about the other.
@@ -244,8 +198,13 @@ if (cmd.keypress() >= '1' && cmd.keypress() <= '8')
 #define KEYPAD_COL2_PIN    25     // module pin 7 → col 2 (3 6 9 #)
 #define KEYPAD_COL3_PIN    26     // module pin 8 → col 3 (A B C D)
 #define KEYPAD_DEBOUNCE_MS  50
-#define KEYPAD_INTERVAL_MS 100
+#define KEYPAD_INTERVAL_MS  50
 ```
+
+| Addition | Purpose |
+| --- | --- |
+| `constexpr char KEYPAD_MAP[4][4]` | Character map moved here from `vambrace_hardware.cpp` — single source of truth for keypad layout |
+| `KEYPAD_INTERVAL_MS` changed `100` → `50` | Aligns keypad scan to 20 Hz, same as joystick and potentiometer |
 
 ### New in `vambrace_app.hpp` / `vambrace_app.cpp`
 
@@ -260,15 +219,21 @@ if (cmd.keypress() >= '1' && cmd.keypress() <= '8')
 
 | Addition | Purpose |
 | --- | --- |
-| `KEYPAD_MAP[4][4]` | Maps row/col index to key character |
+| ~~`KEYPAD_MAP[4][4]`~~ (moved to config) | — |
 | `KEYPAD_ROWS[4]` / `KEYPAD_COLS[4]` | Pin arrays for scan loop |
 | `scan_keypad()` | Matrix scan — returns pressed key or `'\0'` |
+| `last_scanned_key` | Tracks the previously detected key — fires only on transitions, preventing re-fire on held keys |
+| Confirmation scan (`delayMicroseconds(5000)` + second `scan_keypad()`) | Anti-ghosting: confirms the detected key is stable before accepting it |
 | Keypad init in `vambrace_hardware_init()` | Sets row pins as OUTPUT HIGH, col pins as INPUT_PULLUP |
-| Keypad scan in `vambrace_hardware_update()` | 10 Hz scan with debounce |
+| Keypad scan in `vambrace_hardware_update()` | 20 Hz scan with transition detection, debounce, and anti-ghosting |
 
 ### Changed in `vambrace_ros.cpp`
 
 Emotion publish moved from unconditional to keypress-gated — only fires when `cmd.keypress()` is in range `'1'`–`'8'`.
+
+| Change | Purpose |
+| --- | --- |
+| `keypress_to_emotion(char key)` helper added | Makes the ASCII-to-index mapping (`'1'` → `0`, …, `'8'` → `7`) explicit and easy to extend |
 
 ### No changes to
 
