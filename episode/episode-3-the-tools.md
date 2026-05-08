@@ -56,20 +56,21 @@ David asks the critical question: what do we actually need to build this? Danna 
 
 ## 🛠️ Hardware Components
 
-This list will be updated as the chapters release to enure the list remains consistent with the content. Also, shopping links may be added in the future.
+This list will be updated as the chapters release to ensure the list remains consistent with the content.
 
 ### The Vambrace Bill of Materials
 
-| Component | Purpose | Notes |
-|-----------|---------|-------|
-| **ESP32** | Main microcontroller | Brain of the vambrace, runs micro-ROS client |
-| **Joystick** | Teleoperation control | Controls ORION's movement |
-| **Potentiometers** | Arm control | Adjust ORION's arm positions (left/right) |
-| **Membrane Keyboard** | Quick actions | Program default emotions and actions |
-| **LEDs** | Visual feedback | Status indicators for connection, mode, etc. |
-| **Buttons** | Additional controls | Mode switching, emergency stop, etc. |
-| **Cables & Connectors** | Wiring | Connecting all components to ESP32 |
-| **Power Supply** | Battery/USB | Powering the entire system |
+| Component | Purpose | Notes | Shopping Link |
+|-----------|---------|-------|---------------|
+| **ESP32** | Main microcontroller | Brain of the vambrace, runs micro-ROS client | [Amazon](https://www.amazon.com/dp/B0D8T53CQ5) |
+| **Joystick** | Teleoperation control | Controls ORION's movement | [Amazon](https://www.amazon.com/dp/B0F27S3MVC) |
+| **Potentiometers** | Arm control | Adjust ORION's arm positions (left/right) | [Amazon](https://www.amazon.com/dp/B0D6WFHHJD) |
+| **Membrane Keyboard** | Quick actions | Program default emotions and actions | [Amazon](https://www.amazon.com/dp/B07RB47RM1) |
+| **LEDs & Resistors** | Visual feedback | Status indicators for connection, mode, etc. | [Amazon](https://www.amazon.com/dp/B07YWNHZHS) |
+| **Buttons** | Additional controls | Mode switching, emergency stop, etc. | [Amazon](https://www.amazon.com/dp/B0CRV3VPJY) |
+| **Cables** | Wiring | Connecting all components to ESP32 | [Amazon](https://www.amazon.com/dp/B01EV70C78) |
+| **Protoboard** | Prototyping | Breadboard for temporary connections | [Amazon](https://www.amazon.com/dp/B08Y59P6D1) |
+| **Power Supply** | Battery/USB | Powering the entire system | — |
 
 ---
 
