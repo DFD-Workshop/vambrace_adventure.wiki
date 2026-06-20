@@ -1,7 +1,7 @@
 # Episode 7: The Emotions / Las Emociones
 
-> *"Eight keys, eight faces — now ORION can feel what you feel."*
-> *"Ocho teclas, ocho caras — ahora ORION puede sentir lo que sientes."*
+> *"Eight keys, eight faces — now ORION can show emotions."*
+> *"Ocho teclas, ocho caras — ahora ORION puede mostrar sus sentimientos"*
 
 **Commit and release version:** [Release: Episode 7 - The Emotions](pending)
 
@@ -41,7 +41,7 @@
 
 ## 📖 Episode Description
 
-With movement and arm control already working, the team turns ORION's face into a communication tool. Felipe wires the 4×4 membrane keypad to the Vambrace — but not before running into a surprising hardware limitation that forces the team to rethink which ESP32 pins can actually be used as inputs.
+With movement and arm control already working, the team turns ORION's face (well, screen) into a communication tool. Felipe wires and program the 4×4 membrane keypad to the Vambrace, while also building a new prototype. David is ready for testing it and aim for future design improvements.
 
 ---
 
@@ -179,7 +179,7 @@ if (cmd.keypress() >= '1' && cmd.keypress() <= '8')
 - Keypad scans at **20 Hz** (`KEYPAD_INTERVAL_MS = 50`) — aligned with joystick and potentiometer polling to eliminate variable latency.
 - Debounce window of **50ms** (`KEYPAD_DEBOUNCE_MS`) — ignores repeated triggers within that window.
 - `TeleoperationCmd` extended with `setKeypress()`, `keypress()`, `clearKeypress()` — hardware and ROS layers remain independent.
-- `vambrace_hardware` stores the raw char (`'1'`–`'8'`). `vambrace_ros` maps it to the emotion index (`0`–`7`). Neither module knows about the other.
+- `vambrace_hardware` stores the detected key char as-is (any key on the pad — `'1'`–`'8'`, but also `A`–`D`, `*`, `#`, `0`). `vambrace_ros` is the one that maps it to the emotion index (`0`–`7`) and only acts on `'1'`–`'8'`; keys outside that range are ignored (reserved for macros in Ep. 8). Neither module knows about the other.
 
 ---
 
@@ -328,9 +328,9 @@ Right Arm Potentiometer  ESP32 DevKit V1.0
 
 ## 🎯 Challenge Posed
 
-> *"ORION can now show emotions on demand — but what if I need to stop everything instantly, or switch between controlling the robot and letting it run autonomously?"*
+> *"There next step is to add actions to the pending keys - Felipe"*
 
-The Vambrace now controls movement, arms, and expression. The next challenge is control flow: toggle buttons that enable or disable each publishing channel independently, and LEDs that give the operator instant visual feedback on what the Vambrace is currently controlling.
+The Vambrace now controls movement, arms, and expression. The next challenge is implementing default actions with the other keys to add more options to interact with the robot.
 
 ---
 
@@ -342,7 +342,7 @@ The Vambrace now controls movement, arms, and expression. The next challenge is 
 
 <div align="center">
 
-**Characters:** Felipe, David, Danna, ORION | **Date:** 2026-04-16
+**Characters:** Felipe, David, Danna, ORION | **Date:** 2026-06-20
 
 [⬅️ Previous: The Potentiometers](episode-6-the-potentiometer) | [🏠 Home](Home) | [Next ➡️: The Actions](episode-8-the-actions)
 
