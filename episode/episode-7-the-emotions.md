@@ -3,7 +3,7 @@
 > *"Eight keys, eight faces — now ORION can show emotions."*
 > *"Ocho teclas, ocho caras — ahora ORION puede mostrar sus sentimientos"*
 
-**Commit and release version:** [Release: Episode 7 - The Emotions](pending)
+**Commit and release version:** [Release: Episode 7 - The Emotions](https://github.com/DFD-Workshop/vambrace_adventure/releases/tag/Season1_Episode7)
 
 ## 📑 Contents
 
@@ -23,17 +23,17 @@
 <div align="center">
 
 ### English Version
-<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">
-  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_EN/maxresdefault.jpg" alt="Vambrace Adventure - Episode 7: The Emotions (English)" width="45%">
+<a href="https://youtube.com/shorts/a4qgkmvWs_E">
+  <img src="https://img.youtube.com/vi/a4qgkmvWs_E/maxresdefault.jpg" alt="Vambrace Adventure - Episode 7: The Emotions (English)" width="45%">
 </a>
 
 ### Versión en Español
-<a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">
-  <img src="https://img.youtube.com/vi/SHORT_VIDEO_ID_ES/maxresdefault.jpg" alt="Vambrace Adventure - Episode 7: Las Emociones (Español)" width="45%">
+<a href="https://youtube.com/shorts/ygxUKeFS9ts">
+  <img src="https://img.youtube.com/vi/ygxUKeFS9ts/maxresdefault.jpg" alt="Vambrace Adventure - Episode 7: Las Emociones (Español)" width="45%">
 </a>
 
 <br><br>
-<strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_EN">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/SHORT_VIDEO_ID_ES">Ver en Español</a></strong>
+<strong>▶️ <a href="https://youtube.com/shorts/a4qgkmvWs_E">Watch in English</a></strong> | <strong>▶️ <a href="https://youtube.com/shorts/ygxUKeFS9ts">Ver en Español</a></strong>
 
 </div>
 
@@ -136,7 +136,7 @@ The ESP32 has several **strapping pins** — pins that the chip reads at boot to
 
 **GPIO 4** is also a strapping pin with similar behavior on certain board revisions — unreliable as a digital input with pull-up.
 
-The fix: move all column pins (INPUT_PULLUP) to clean non-strapping GPIOs (13, 14, 25, 26). GPIOs 2 and 4 were reassigned to LEDs in Episode 9, where they act as outputs — a role where their strapping behavior is harmless or even beneficial (GPIO 2's pull-down means the LED starts off at boot, which is the correct default).
+The fix: move all column pins (INPUT_PULLUP) to clean non-strapping GPIOs (13, 14, 25, 26). GPIOs 2 and 4 were discarded for the keypad matrix connection. The final assignment of the remaining pins (LEDs, switches and other elements) is left pending and will be reviewed in a future episode.
 
 ### Events vs. continuous state
 
